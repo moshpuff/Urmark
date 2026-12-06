@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#181a16">
+  <title>URMARK — Det första lägret</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">◈</span> URMARK <small>0.1</small></div>
+    <ul class="resources" aria-label="Resurser">
+      <li><span class="dot food"></span> Mat <strong id="food">–</strong></li>
+      <li><span class="dot wood"></span> Trä <strong id="wood">–</strong></li>
+      <li><span class="dot stone"></span> Sten <strong id="stone">–</strong></li>
+    </ul>
+  </header>
+  <main>
+    <div class="intro">
+      <div>
+        <p class="eyebrow">DIMDALEN · STENÅLDERN</p>
+        <h1>Det första lägret</h1>
+        <p id="guide">Välj en glänta med skog, vatten och sten i närheten.</p>
+      </div>
+      <span class="save-status" id="save-status">Sparas på den här enheten</span>
+    </div>
+    <div class="layout">
+      <section class="atlas" aria-labelledby="map-title">
+        <header class="panel-top"><h2 id="map-title">Dimdalen</h2><span aria-hidden="true">↑ N</span></header>
+        <div class="map" id="map" aria-label="Karta över Dimdalen"></div>
+        <ul class="legend" aria-label="Teckenförklaring">
+          <li><span class="dot clearing"></span>Glänta</li>
+          <li><span class="dot forest"></span>Skog</li>
+          <li><span class="dot water"></span>Vatten</li>
+          <li><span class="dot rock"></span>Berg</li>
+        </ul>
+      </section>
+      <aside class="side">
+        <section class="panel location" aria-labelledby="tile-title">
+          <p class="eyebrow">VALD PLATS</p>
+          <h2 id="tile-title"></h2>
+          <p id="tile-description"></p>
+          <form id="founding">
+            <label for="tribe">Stammens namn</label>
+            <input id="tribe" name="tribe" maxlength="24" placeholder="Till exempel Dimfolket" required>
+            <button type="submit" class="action primary" id="found-button">Grunda läger</button>
+          </form>
+          <div id="actions"></div>
+          <div id="work" hidden>
+            <div class="work-label"><strong id="work-title"></strong><span id="work-time"></span></div>
+            <progress id="work-progress" max="1" value="0" aria-label="Pågående arbete"></progress>
+          </div>
+        </section>
+        <section class="panel goal" aria-labelledby="goal-title">
+          <p class="eyebrow">MÅL</p>
+          <h2 id="goal-title">Trygga lägret</h2>
+          <ul id="checklist"></ul>
+          <p id="result" hidden role="status">Bosättningen är trygg. Du kan fortsätta samla resurser.</p>
+        </section>
+      </aside>
+    </div>
+    <section class="chronicle" aria-labelledby="log-title">
+      <h2 id="log-title">Lägrets krönika</h2>
+      <ol id="log" aria-live="polite"></ol>
+    </section>
+  </main>
+  <footer><span>URMARK / SPELBAR PROTOTYP</span><button id="restart" type="button" class="quiet" hidden>Börja om</button></footer>
+</body>
+</html>
